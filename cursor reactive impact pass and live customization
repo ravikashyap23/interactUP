@@ -1,0 +1,33 @@
+const passStage = document.getElementById('pass-stage');
+    const passInner = document.getElementById('pass-card-inner');
+    let isFlipped = false;
+
+    passStage.addEventListener('mousemove', (e) => {
+      if (isFlipped) return;
+      const rect = passStage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      passInner.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`;
+    });
+
+    passStage.addEventListener('mouseleave', () => {
+      if (!isFlipped) {
+        passInner.style.transform = `rotateY(0deg) rotateX(0deg)`;
+      }
+    });
+
+    function togglePassFlip() {
+      isFlipped = !isFlipped;
+      if (isFlipped) {
+        passInner.style.transform = 'rotateY(180deg)';
+      } else {
+        passInner.style.transform = 'rotateY(0deg)';
+      }
+    }
+
+    function updateLivePass() {
+      const nameVal = document.getElementById('input-pass-name').value.trim();
+      const colVal = document.getElementById('input-pass-college').value.trim();
+      document.getElementById('pass-display-name').textContent = nameVal || 'Your Name Here';
+      document.getElementById('pass-display-college').textContent = colVal || 'Your Campus • India';
+    }
